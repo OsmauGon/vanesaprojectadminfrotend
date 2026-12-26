@@ -11,6 +11,7 @@ import CalendarPage from "./pages/CalendarioPage";
 import { ExtraviadosPage } from "./pages/ExtraviadosPage";
 import PublicidadPage from "./pages/PublicidadPage";
 import ServiciosPage from "./pages/ServicePage";
+import VisitsPage from "./pages/VisistsPage";
 
 function App() {
   //const isAuthenticated = localStorage.getItem("token"); // simplificado
@@ -18,7 +19,6 @@ function App() {
 
   return (
     <BrowserRouter>
-       
       <nav id="barraDEnavegacion">
         <div className="nav-title"><h1>Sitio de Administracion</h1></div>
         <div className="nav-content">
@@ -103,6 +103,16 @@ function App() {
                   Servicios
                 </NavLink>
               </li>
+              <li className="nav-item">{/*SERVICIOS */}
+                <NavLink
+                  className={({ isActive }) =>
+                    "nav-link" + (isActive ? " active fw-bold text-warning" : "")
+                  }
+                  to="/visitas"
+                >
+                  Visitas
+                </NavLink>
+              </li>
             </ul>
         </div>
       </nav>
@@ -119,6 +129,7 @@ function App() {
             <Route path="/eventos" element={<CalendarPage auth={isAuthenticated}/>} />
             <Route path="/publicidades" element={<PublicidadPage auth={isAuthenticated}/>} />
             <Route path="/servicios" element={<ServiciosPage auth={isAuthenticated}/>} />
+            <Route path="/visitas" element={<VisitsPage auth={isAuthenticated}/>} />
           </>
         ) : (
           <Route path="*" element={<Navigate to="/login" />} />

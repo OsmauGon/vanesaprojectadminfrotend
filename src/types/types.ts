@@ -188,3 +188,33 @@ export interface Servicio {
   notas: string[];
   createdAt?: string
 }
+
+
+/*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
+/*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
+/*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
+/*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
+/*%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% */
+export type VisitorHuman = {
+  id: number,
+  visitorId: string,
+  firstSeen: string,
+  lastSeen: string,
+  userAgent: string,
+  language: string,
+  timezone: string
+}
+export type VisitObject = {
+  id: number,
+  visitorId: string,
+  page: string,
+  screenWidth: number,
+  screenHeight: number,
+  createdAt: string
+}
+
+export interface Visits {
+  visits: VisitObject[],
+  visitors: VisitorHuman[]
+}
+

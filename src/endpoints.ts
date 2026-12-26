@@ -3,6 +3,7 @@ export const direRailway: string = "https://vanesabackend-production-a947.up.rai
 
 export const authEndpoint = direRailway + "auth/login"
 export const countEndpoint = direRailway + "api/counts"
+export const visitEndpoint = direRailway + "api/visits"
 
 export const profGetEndpoint = direRailway + "api/profes/private"
 export const vetesGetEndpoint = direRailway + "api/vetes/private"

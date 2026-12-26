@@ -33,6 +33,9 @@ export function useFetch<T>(url: string) {
       } finally {
         if(reload) setReload(false)
         setLoading(false);
+      /*
+      Cuando reload es true, cambiarlo nuevamente a false provoca otra ejecución del efecto principal, porque reload está incluido entre sus dependencias.Esto puede generar dos solicitudes GET en lugar de una al actualizar los datos. No necesitamos resolverlo ahora para diseñar la página, pero conviene corregirlo antes de incorporar un botón de actualización.
+      */
         
       }
     };
